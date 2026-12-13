@@ -29,8 +29,6 @@ L'usage choisi donne les cotes de la gorge. Chaque usage a son dessin en coupe, 
 
 La largeur L de la gorge vaut 1,35 × cordon pour une section ronde et 1,55 × cordon pour une carrée. Ce sont des cotes de départ courantes : un joint imprimé peut demander un essai.
 
-Le plugin ne creuse pas la gorge dans la pièce : il en donne les cotes.
-
 <a id="modifier-un-joint"></a>
 ## Modifier un joint
 
@@ -67,8 +65,6 @@ The chosen use gives the groove sizes. Each use has its section drawing, where t
 | In a bore | A (shaft) = inside diameter + 2 %; groove in the bore: F (bottom) = A + 2 × P, P = 0.8 × cord |
 
 The groove width L is 1.35 × cord wide for a round section and 1.55 × cord for a square one. These are usual starting sizes: a printed ring may need a trial.
-
-The plugin does not cut the groove in the part: it gives its sizes.
 
 ## Edit a gasket
 

@@ -19,7 +19,7 @@ Le plugin refuse un joint où un trou toucherait un bord ou un autre trou (1 mm 
 
 L'anneau, à section ronde ou carrée. La section carrée s'imprime bien mieux en TPU. Il se règle par son diamètre intérieur et l'épaisseur du cordon.
 
-L'usage choisi donne les cotes de la gorge. Chaque usage a son dessin en coupe, où les cotes portent des lettres, et la fenêtre affiche leurs valeurs sous « Usage », chacune nommée avec sa lettre : par exemple « Ø intérieur de la gorge D = 40 · largeur L = 4,05 · profondeur P = 2,25 mm ». Les dessins se voient en ouvrant la liste des usages.
+L'usage choisi donne les cotes de la gorge. Chaque usage a son dessin en coupe, où les cotes portent des lettres, et la fenêtre affiche leurs valeurs sous « Usage », chacune nommée avec sa lettre : par exemple « Ø intérieur de la gorge D = 40, largeur L = 4,05, profondeur P = 2,25 mm ». Les dessins se voient en ouvrant la liste des usages.
 
 | Usage | Gorge |
 |---|---|
@@ -56,7 +56,7 @@ The plugin refuses a gasket where a hole would touch an edge or another hole (1 
 
 The ring, with a round or square section. The square section prints much better in TPU. It is set by its inside diameter and its cord thickness.
 
-The chosen use gives the groove sizes. Each use has its section drawing, where the sizes carry letters, and the window shows their values under "Use", each named with its letter: for example "Groove inside Ø D = 40 · width L = 4.05 · depth P = 2.25 mm". The drawings show when the list of uses is open.
+The chosen use gives the groove sizes. Each use has its section drawing, where the sizes carry letters, and the window shows their values under "Use", each named with its letter: for example "Groove inside Ø D = 40, width L = 4.05, depth P = 2.25 mm". The drawings show when the list of uses is open.
 
 | Use | Groove |
 |---|---|

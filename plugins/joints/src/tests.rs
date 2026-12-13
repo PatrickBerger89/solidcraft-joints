@@ -132,9 +132,9 @@ fn joint_torique() {
     assert_eq!(out["groove"]["bottom_diameter_mm"], 40.8);
     assert_eq!(out["groove"]["bore_diameter_mm"], 45.6);
     assert_eq!(out["groove"]["width_mm"], 4.65);
-    assert_eq!(out["groove_note"], "Groove bottom F = Ø 40.8 · bore B = Ø 45.6 · width L = 4.65 · depth P = 2.4 mm (ring squeezed by 20 %)");
+    assert_eq!(out["groove_note"], "Groove bottom F = Ø 40.8, bore B = Ø 45.6, width L = 4.65, depth P = 2.4 mm (ring squeezed by 20 %)");
     let (_, out) = built("torique", json!({"usage": "bore"}));
-    assert_eq!(out["groove_note"], "Axe A = Ø 40,8 · fond de gorge F = Ø 45,6 · largeur L = 4,05 · profondeur P = 2,4 mm (joint écrasé de 20 %)");
+    assert_eq!(out["groove_note"], "Axe A = Ø 40,8, fond de gorge F = Ø 45,6, largeur L = 4,05, profondeur P = 2,4 mm (joint écrasé de 20 %)");
     assert_eq!(out["groove"]["shaft_diameter_mm"], 40.8);
     assert_eq!(out["groove"]["bottom_diameter_mm"], 45.6);
     let (k, _) = refused("torique", json!({"cs": 0.5}));
@@ -148,8 +148,8 @@ fn dialogue() {
     // Les cotes de la gorge s'affichent sous l'usage, dans chaque langue.
     let out = update_fields(&mut h, &mut m, "torique", &json!({"lang": "fr", "cs": 4})).unwrap();
     assert_eq!(out["cs_en"]["value"], 4);
-    assert!(out["usage"]["hint"].as_str().unwrap() == "Ø intérieur de la gorge D = 40 · largeur L = 5,4 · profondeur P = 3 mm (joint écrasé de 25 %)", "{out}");
-    assert!(out["usage_en"]["hint"].as_str().unwrap() == "Groove inside Ø D = 40 · width L = 5.4 · depth P = 3 mm (ring squeezed by 25 %)", "{out}");
+    assert!(out["usage"]["hint"].as_str().unwrap() == "Ø intérieur de la gorge D = 40, largeur L = 5,4, profondeur P = 3 mm (joint écrasé de 25 %)", "{out}");
+    assert!(out["usage_en"]["hint"].as_str().unwrap() == "Groove inside Ø D = 40, width L = 5.4, depth P = 3 mm (ring squeezed by 25 %)", "{out}");
     // SolidCraft refuse un changement des titres des options : il n'y en a pas.
     assert!(out["usage"].get("choices").is_none(), "{out}");
     // Un refus s'affiche sous son champ.

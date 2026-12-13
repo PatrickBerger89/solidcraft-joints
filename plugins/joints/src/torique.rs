@@ -152,14 +152,14 @@ pub fn groove_text(plan: &Plan, l: Lang) -> String {
         (Use::Bore, Lang::En) => (format!("shaft A = Ø {}", n(g.d1)), Some(format!("groove bottom F = Ø {}", n(g.d2)))),
     };
     let diameters = match d2 {
-        Some(d2) => format!("{d1} · {d2}"),
+        Some(d2) => format!("{d1}, {d2}"),
         None => d1,
     };
     let rest = match l {
-        Lang::Fr => format!("largeur L = {} · profondeur P = {} mm (joint écrasé de {squeeze} %)", n(g.width), n(g.depth)),
-        Lang::En => format!("width L = {} · depth P = {} mm (ring squeezed by {squeeze} %)", n(g.width), n(g.depth)),
+        Lang::Fr => format!("largeur L = {}, profondeur P = {} mm (joint écrasé de {squeeze} %)", n(g.width), n(g.depth)),
+        Lang::En => format!("width L = {}, depth P = {} mm (ring squeezed by {squeeze} %)", n(g.width), n(g.depth)),
     };
-    let text = format!("{diameters} · {rest}");
+    let text = format!("{diameters}, {rest}");
     let mut c = text.chars();
     c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default()
 }

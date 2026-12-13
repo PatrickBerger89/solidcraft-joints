@@ -1,0 +1,6 @@
+{
+  "entry": "torique",
+  "description": "torique-carre",
+  "params": {"section": "square", "inner_d": 60, "cs": 4, "usage": "shaft"},
+  "expect": {}
+}

@@ -1,0 +1,6 @@
+{
+  "entry": "plat",
+  "description": "plat-rond-plein",
+  "params": {"inner_d": 0, "holes": 6, "outer_d": 60, "pcd": 40, "screw": 4},
+  "expect": {}
+}

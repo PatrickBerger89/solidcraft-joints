@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "joints",
+  "name": "Joints / Gaskets",
+  "kind": "plugin",
+  "version": "1.3.0",
+  "licence": "MIT",
+  "min_app_version": "0.51.0",
+  "summary": "Flat gaskets and O-rings to print in TPU, round or rectangular with screw holes, with the groove sizes for each use.",
+  "description": "README.md",
+  "category": "parts",
+  "tags": [
+    "gasket",
+    "o-ring",
+    "seal",
+    "tpu",
+    "groove",
+    "flange",
+    "3d-printing",
+    "parametric"
+  ],
+  "permissions": [
+    "commands:body",
+    "commands:browser",
+    "commands:component",
+    "commands:document",
+    "commands:joint",
+    "commands:model",
+    "commands:occurrence",
+    "commands:plugin",
+    "commands:sketch",
+    "commands:solid",
+    "commands:storage",
+    "commands:timeline"
+  ],
+  "files": [
+    {
+      "asset": "joints-1.3.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/couverture.png",
+      "role": "image"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "entry": "torique",
+  "description": "torique-anglais",
+  "params": {"lang": "en", "inner_d_en": 20, "cs_en": 2, "usage_en": "bore"},
+  "expect": {}
+}

@@ -1,0 +1,6 @@
+{
+  "entry": "plat",
+  "description": "plat-rectangle-anglais",
+  "params": {"lang": "en", "shape_en": "rect", "length_en": 120, "width_en": 50, "corner_en": 25, "border_en": 8, "holes_long_en": 0, "holes_short_en": 0},
+  "expect": {}
+}

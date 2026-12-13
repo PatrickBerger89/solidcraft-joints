@@ -1,0 +1,6 @@
+{
+  "entry": "plat",
+  "description": "plat-rectangle",
+  "params": {"shape": "rect", "holes_long": 3, "holes_short": 1},
+  "expect": {}
+}

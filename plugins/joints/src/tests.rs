@@ -1,5 +1,5 @@
 //! Les commandes envoyées, vérifiées avec le faux hôte d'omicore, les refus dans chaque langue,
-//! la réponse au dialogue et la modification d'un joint.
+//! la réponse au dialogue.
 
 use super::*;
 use omicore::edit;
@@ -10,7 +10,7 @@ use std::collections::HashMap;
 pub(crate) struct Joints;
 
 impl Plugin for Joints {
-    const COMMANDS: &'static [&'static str] = &COMMANDS;
+    const COMMANDS: &'static [&'static str] = &OWN;
 }
 
 type Fake = omicore::fake::Fake<Joints>;
@@ -52,13 +52,15 @@ fn named(h: &Fake, command: &str) -> Vec<String> {
 
 #[test]
 fn manifeste() {
-    assert_eq!(EDIT.commands(&OWN), COMMANDS.to_vec());
+    let mut sorted = OWN.to_vec();
+    sorted.sort_unstable();
+    assert_eq!(sorted, OWN.to_vec());
     let json: Value = serde_json::from_str(&plugin_json()).unwrap();
     assert!(json.get("updates").is_none());
     assert!(json["capabilities"].as_array().unwrap().contains(&json!("user-storage@0.1")));
     let names: Vec<&str> = json["runtime"]["entries"].as_array().unwrap().iter().map(|e| e["name"].as_str().unwrap()).collect();
-    assert_eq!(names, ["plat", "torique", "edit"]);
-    assert!(!plugin_json().contains("omigamedev"), "lien du mode d'emploi");
+    assert_eq!(names, ["plat", "torique"]);
+    assert!(!plugin_json().contains("icons/edit.svg"), "pas de bouton Modifier");
 }
 
 #[test]
@@ -159,20 +161,4 @@ fn dialogue() {
     execute(&mut h, &mut m, "plat", &json!({"lang": "en"})).unwrap();
     let out = update_fields(&mut h, &mut m, "torique", &json!({})).unwrap();
     assert_eq!(out["lang"]["default"], "en");
-}
-
-#[test]
-fn modification_sur_place() {
-    let mut h = Fake::default();
-    let mut m = Memory::default();
-    for (entry, first, second) in [("plat", json!({"outer_d": 80}), json!({"outer_d": 90})), ("torique", json!({"cs": 3}), json!({"cs": 4}))] {
-        let out = execute(&mut h, &mut m, entry, &first).unwrap();
-        let key = out["record"].clone();
-        assert!(!key.is_null(), "{out}");
-        let before = h.bodies().len();
-        let mut again = second.clone();
-        again["op"] = key;
-        let out = execute(&mut h, &mut m, entry, &again).unwrap();
-        assert_eq!(h.bodies().len(), before, "le joint change sur place : {out}");
-    }
 }

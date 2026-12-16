@@ -4,8 +4,6 @@
 //!
 //! La fenêtre est en français ou en anglais, au choix en haut ([`langue`]) ; le plugin retient la
 //! dernière langue employée dans le réglage par utilisateur de SolidCraft (`user-storage@0.1`).
-//! Un joint se modifie après coup (« Modifier un joint ») : sa fenêtre se rouvre avec ses
-//! réglages, et le joint change sur place (l'édition d'omicore).
 
 pub mod formulaire;
 pub mod forme;
@@ -15,40 +13,10 @@ pub mod torique;
 
 use langue::{Lang, LANG};
 pub use omicore::{Failure, Host};
-use omicore::edit::Edit;
 use serde_json::{json, Value};
 
-/// Les commandes SolidCraft que le plugin appelle, celles de l'édition comprises : la liste
-/// `runtime.commands` du manifeste, triée. SolidCraft refuse toutes les autres.
-pub const COMMANDS: [&str; 25] = [
-    "body.rename",
-    "browser.visibility",
-    "component.activate",
-    "component.create",
-    "component.delete",
-    "component.list",
-    "component.rename",
-    "document.inspect",
-    "joint.delete",
-    "joint.drive",
-    "joint.list",
-    "model.faces",
-    "occurrence.move",
-    "plugin.preview",
-    "sketch.redefine",
-    "sketch.replace",
-    "solid.extrude",
-    "solid.revolve",
-    "storage.patch",
-    "timeline.add",
-    "timeline.delete",
-    "timeline.redefine",
-    "timeline.rename",
-    "timeline.roll_to",
-    "timeline.roll_to_end",
-];
-
-/// Les commandes de la construction elle-même.
+/// Les commandes SolidCraft que le plugin appelle : la liste `runtime.commands` du manifeste,
+/// triée. SolidCraft refuse toutes les autres.
 pub const OWN: [&str; 10] = ["browser.visibility", "component.activate", "component.create", "component.list", "document.inspect", "occurrence.move", "plugin.preview", "solid.extrude", "solid.revolve", "timeline.add"];
 
 pub const META: omicore::manifest::Meta = omicore::manifest::Meta {
@@ -65,9 +33,6 @@ fn group_icon(_: &str) -> &'static str {
     "icons/plat.svg"
 }
 
-/// L'adresse du mode d'emploi, et sa partie sur la modification d'un joint.
-pub const README: &str = "https://github.com/PatrickBerger89/solidcraft-joints";
-
 fn forms() -> Vec<omicore::schema::Entry> {
     vec![plat::SPEC.entry(), torique::SPEC.entry()]
 }
@@ -80,27 +45,15 @@ fn run(host: &mut dyn Host, entry: &str, params: &Value) -> Result<Value, Failur
     }
 }
 
-/// Les joints restent modifiables : l'entrée `edit` rouvre la fenêtre d'un joint choisi.
-pub const EDIT: Edit = Edit::new(&META, &["plat", "torique"], forms, run).naming(
-    "gasket",
-    "Modifier un joint / Edit a gasket",
-    "gasket",
-    "Joint / Gasket",
-    "Le joint à changer : choisissez-le ou l'une de ses faces, sa fenêtre s'ouvre avec ses réglages. / The gasket to change: pick it or one of its faces, and its window opens with its settings.",
-    "modifier-un-joint",
-);
-
 /// Les réglages que le plugin garde pour l'utilisateur, hors des dessins : la langue.
 pub trait Prefs {
     fn get(&mut self, key: &str) -> Option<Value>;
     fn set(&mut self, key: &str, value: Value);
 }
 
-/// Le `plugin.json` du plugin : sans dépôt de mises à jour, avec le réglage par utilisateur et le
-/// lien de l'entrée `edit` vers ce mode d'emploi.
+/// Le `plugin.json` du plugin : sans dépôt de mises à jour, avec le réglage par utilisateur.
 pub fn plugin_json() -> String {
-    let text = EDIT.manifest(&OWN, true);
-    let text = text.replace(&format!("https://github.com/omigamedev/{}#", META.id), &format!("{README}#"));
+    let text = omicore::manifest::manifest(&META, &forms(), &OWN, true);
     let mut json: Value = serde_json::from_str(&text).expect("manifeste JSON");
     if let Some(map) = json.as_object_mut() {
         map.shift_remove("updates");
@@ -117,13 +70,7 @@ pub fn execute(host: &mut dyn Host, prefs: &mut dyn Prefs, entry: &str, params: 
     if (entry == "plat" || entry == "torique") && params.get(LANG).is_some() {
         prefs.set(LANG, json!(Lang::of(params).code()));
     }
-    // L'édition contrôle les bornes avant la construction : son refus, en anglais, est dit dans
-    // la langue de la fenêtre.
-    let l = Lang::of(params);
-    EDIT.execute(host, entry, params).map_err(|e| match e {
-        Failure::Input(key, why) => Failure::Input(key, l.bounds(&why)),
-        other => other,
-    })
+    run(host, entry, params)
 }
 
 fn inner_hook(_: &mut dyn Host, entry: &str, values: &Value) -> Result<Value, Failure> {
@@ -135,9 +82,9 @@ fn inner_hook(_: &mut dyn Host, entry: &str, values: &Value) -> Result<Value, Fa
 }
 
 /// La réponse au dialogue pour l'entrée `entry` : la langue s'ouvre sur la dernière employée,
-/// sauf pour un joint qu'on modifie, qui garde la sienne.
+/// sauf si les valeurs la donnent.
 pub fn update_fields(host: &mut dyn Host, prefs: &mut dyn Prefs, entry: &str, values: &Value) -> Result<Value, Failure> {
-    let mut out = EDIT.hook(host, entry, values, inner_hook)?;
+    let mut out = inner_hook(host, entry, values)?;
     if entry == "plat" || entry == "torique" {
         if let Some(map) = out.as_object_mut() {
             if !map.contains_key(LANG) {

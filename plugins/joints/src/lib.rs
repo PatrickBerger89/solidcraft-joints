@@ -25,7 +25,7 @@ pub const META: omicore::manifest::Meta = omicore::manifest::Meta {
     version: env!("CARGO_PKG_VERSION"),
     description: "Joints plats et joints toriques à imprimer en TPU, avec les cotes de leur gorge. / Printable flat gaskets and O-rings for TPU, with their groove sizes.",
     min_host_version: "0.51.0",
-    updates: "",
+    updates: "PatrickBerger89/solidcraft-joints",
     group_icon,
 };
 
@@ -51,12 +51,11 @@ pub trait Prefs {
     fn set(&mut self, key: &str, value: Value);
 }
 
-/// Le `plugin.json` du plugin : sans dépôt de mises à jour, avec le réglage par utilisateur.
+/// Le `plugin.json` du plugin : avec son dépôt de mises à jour, avec le réglage par utilisateur.
 pub fn plugin_json() -> String {
     let text = omicore::manifest::manifest(&META, &forms(), &OWN, true);
     let mut json: Value = serde_json::from_str(&text).expect("manifeste JSON");
     if let Some(map) = json.as_object_mut() {
-        map.shift_remove("updates");
         if let Some(caps) = map.get_mut("capabilities").and_then(Value::as_array_mut) {
             caps.push(Value::from("user-storage@0.1"));
         }

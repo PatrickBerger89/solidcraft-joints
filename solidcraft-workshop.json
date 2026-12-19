@@ -3,7 +3,7 @@
   "id": "joints",
   "name": "Joints / Gaskets",
   "kind": "plugin",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "licence": "MIT",
   "min_app_version": "0.51.0",
   "summary": "Flat gaskets and O-rings to print in TPU, round or rectangular with screw holes, with the groove sizes for each use.",
@@ -30,7 +30,7 @@
   ],
   "files": [
     {
-      "asset": "joints-1.3.3.zip",
+      "asset": "joints-1.3.4.zip",
       "role": "package"
     },
     {
